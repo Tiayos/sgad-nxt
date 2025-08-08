@@ -23,7 +23,15 @@ spec:
     spec:
       containers:
         - name: sgad-nxt-svc
-          image: registry.gitlab.com/ups-dev/development/gitlab/packages/docker:prod-sgad-svc-1.0.5
+          image: registry.gitlab.com/ups-dev/development/web/sgad-next:prod-svc-sgad-1.0.6
+      livenessProbe:
+            httpGet:
+              path: /sgad/actuator/health
+              port: 8080
+            initialDelaySeconds: 60 # Tiempo antes de la primera verificación
+            periodSeconds: 10      # Frecuencia de las verificaciones
+            timeoutSeconds: 5      # Tiempo de espera para la respuesta
+            failureThreshold: 1    # Número de fallos antes de reiniciar el pod
       imagePullSecrets:
         - name: gitlab-pull-secret
       nodeSelector:
